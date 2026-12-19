@@ -26,6 +26,11 @@ document.querySelectorAll('.play').forEach(function (button) {
     img.src = link.getAttribute('href');
     img.alt = link.querySelector('img').alt;
     caption.textContent = link.dataset.caption || '';
+    if (link.dataset.credit) {
+      var credit = document.createElement('span');
+      credit.textContent = 'Credit: ' + link.dataset.credit;
+      caption.appendChild(credit);
+    }
   }
 
   links.forEach(function (link, i) {
